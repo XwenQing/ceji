@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#F6F3EC">
+  <meta name="description" content="侧记（Ceji）—— AI 时代的贴边个人记忆站。收集笔记、摘录、提示词与技能，大纲秒切思维导图，通过本机 MCP 21 个安全工具随时喂给 Claude、Cursor 与 Codex。">
+  <title>侧记 (Ceji) — AI 时代的贴边个人记忆站</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#hero">跳到正文</a>
+
+  <!-- Sticky Editorial Top Navigation -->
+  <header class="site-nav" id="site-nav">
+    <div class="nav-inner">
+      <a class="brand-link" href="#hero" aria-label="侧记首页">
+        <img class="brand-icon" src="./favicon.svg" width="26" height="26" alt="">
+        <span class="brand-name">侧记</span>
+        <span class="brand-version" data-config-version>v0.3.21</span>
+      </a>
+
+      <nav class="nav-links" aria-label="页面导航">
+        <a href="#capture">贴边收集</a>
+        <a href="#workspace-showcase">四合一与大纲</a>
+        <a href="#mcp">本机 MCP</a>
+        <a href="#download">下载与路线图</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a
+          id="nav-github-star"
+          class="github-star-btn"
+          data-github-link
+          href="https://github.com/XwenQing/ceji"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="前往 GitHub 收藏并点亮 Star"
+          title="前往 GitHub 收藏点 Star"
+        >
+          <svg class="icon-gh" viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true">
+            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+          </svg>
+          <svg class="icon-star" viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true">
+            <path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/>
+          </svg>
+          <span class="star-label">Star</span>
+          <span id="github-star-count" class="star-count" hidden></span>
+        </a>
+        <button type="button" id="nav-download-btn" class="btn btn-primary btn-sm" data-open-download>免费下载</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Screen 1: Warm Editorial Hero (#F6F3EC dot-matrix paper) -->
+    <section class="section section-paper hero" id="hero">
+      <div class="paper-grain" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="eyebrow-pill reveal">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>本机优先 · macOS &amp; Windows · 人与 AI 共用</span>
+        </div>
+
+        <h1 class="hero-title reveal">把此刻，留在手边</h1>
+        <p class="hero-subtitle reveal">
+          AI 时代的贴边个人记忆站。收集笔记、摘录、提示词与技能，大纲秒切思维导图，通过本机 MCP 随时喂给 Claude 与 Cursor。
+        </p>
+
+        <div class="hero-ctas reveal">
+          <button type="button" class="btn btn-primary btn-lg" data-open-download="mac">
+            <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 2.5v8m0 0-3-3m3 3 3-3M2.5 12.75h11"/>
+            </svg>
+            <span>下载 macOS 版</span>
+          </button>
+          <button type="button" class="btn btn-secondary btn-lg" data-open-download="win">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
+              <path d="M1.5 2.75 7.25 1.9v5.4H1.5V2.75Zm6.65-.98L14.5.85v6.45H8.15V1.77ZM1.5 8.7h5.75v5.4L1.5 13.25V8.7Zm6.65 0H14.5v6.45l-6.35-.92V8.7Z"/>
+            </svg>
+            <span>下载 Windows 版</span>
+          </button>
+          <a class="btn btn-ghost btn-lg" href="#capture">在线体验交互</a>
+          <a
+            class="btn btn-ghost btn-lg hero-gh-link"
+            data-github-link
+            href="https://github.com/XwenQing/ceji"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>去 GitHub 点 Star ↗</span>
+          </a>
+        </div>
+
+        <!-- Realistic 3-Column Workbench Preview + Floating Dark MCP Card -->
+        <div class="hero-stage reveal">
+          <div class="workbench-window" aria-label="侧记三栏工作台界面预览">
+            <div class="window-chrome">
+              <div class="window-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="window-title">侧记 · 个人记忆站 — 本机 SQLite</div>
+              <div class="window-meta">⌥⌘S 划词 · ⌘K 搜索</div>
+            </div>
+
+            <div class="workbench-grid">
+              <!-- Column 1: Muted Linen Directory -->
+              <aside class="wb-sidebar" aria-hidden="true">
+                <div class="wb-dir-title">我的收集</div>
+                <div class="wb-dir-item active"><span class="wb-dot navy"></span>全部笔记 <em>128</em></div>
+                <div class="wb-dir-item"><span class="wb-dot ochre"></span>摘录与书签 <em>46</em></div>
+                <div class="wb-dir-item"><span class="wb-dot sage"></span>提示词库 <em>32</em></div>
+                <div class="wb-dir-item"><span class="wb-dot lilac"></span>AI 技能包 <em>14</em></div>
+                <div class="wb-dir-sep"></div>
+                <div class="wb-dir-sub">文件夹</div>
+                <div class="wb-dir-item">灵感库</div>
+                <div class="wb-dir-item">MCP 架构</div>
+                <div class="wb-dir-item">产品与写作</div>
+              </aside>
+
+              <!-- Column 2: Stationery List -->
+              <div class="wb-list" aria-hidden="true">
+                <div class="wb-list-head">
+                  <strong>灵感库</strong>
+                  <span>3 条精选</span>
+                </div>
+                <article class="wb-card cream active">
+                  <div class="wb-card-title">本地记忆站与 AI 协作原则</div>
+                  <p>原文不可静默改写，续写独立保存为后续想法，让每次对话都基于可核验的上下文。</p>
+                  <small>刚刚 · 大纲 · 3 待办</small>
+                </article>
+                <article class="wb-card sage">
+                  <div class="wb-card-title">深度提炼文章 Prompt</div>
+                  <p>请以 {{语气}} 提取核心论点与反直觉结论，保留原文出处与关键引用。</p>
+                  <small>今天 10:24 · 提示词</small>
+                </article>
+                <article class="wb-card blue">
+                  <div class="wb-card-title">Obsidian 单向镜像核查</div>
+                  <p>只读导出到专用文件夹，不回传修改、不自动删副本，本机库永远是单一真相源。</p>
+                  <small>昨天 · 笔记</small>
+                </article>
+              </div>
+
+              <!-- Column 3: Editorial Outline Workspace -->
+              <div class="wb-editor" aria-hidden="true">
+                <div class="wb-editor-top">
+                  <span class="wb-back">‹ 返回</span>
+                  <div class="wb-tabs">
+                    <span>阅读</span>
+                    <span class="active">大纲</span>
+                    <span>导图</span>
+                  </div>
+                  <span class="wb-saved"><i class="wb-saved-dot"></i>已保存</span>
+                </div>
+                <div class="wb-doc">
+                  <div class="wb-doc-title">本地记忆站与 AI 协作原则</div>
+                  <div class="wb-outline-row h1">
+                    <span class="wb-bullet"></span>
+                    <strong>1. 留在手边，而非沉在收藏夹</strong>
+                  </div>
+                  <div class="wb-outline-row depth-1">
+                    <span class="wb-guide"></span>
+                    <span class="wb-bullet"></span>
+                    <span>贴边 360px 侧栏，阅读时随时呼出记录</span>
+                  </div>
+                  <div class="wb-outline-row depth-1">
+                    <span class="wb-guide"></span>
+                    <span class="wb-bullet"></span>
+                    <span>划词直采保留 Markdown 排版与网页出处</span>
+                  </div>
+                  <div class="wb-outline-row h1">
+                    <span class="wb-bullet"></span>
+                    <strong>2. 人与 AI 共用一份记忆库</strong>
+                  </div>
+                  <div class="wb-outline-row depth-1">
+                    <span class="wb-guide"></span>
+                    <span class="wb-check">✓</span>
+                    <span>通过本机 MCP 暴露 21 个安全工具</span>
+                  </div>
+                  <div class="wb-outline-note">备注：只开放检索、读取与安全追加，绝不静默覆盖原文。</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating High-Contrast Dark MCP Card -->
+          <div class="hero-mcp-float" aria-label="本机 MCP 连接状态卡片">
+            <div class="hmf-head">
+              <span class="hmf-title">MCP · 本机连接</span>
+              <span class="hmf-live"><i></i>Ready</span>
+            </div>
+            <div class="hmf-code">ceji.search_records({ query: "MCP" })</div>
+            <div class="hmf-clients">
+              <span class="hmf-chip">Claude Desktop</span>
+              <span class="hmf-chip">Cursor</span>
+              <span class="hmf-chip">Codex</span>
+            </div>
+            <div class="hmf-foot">21 安全工具 · 127.0.0.1:4318</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 2: Native Desktop & Quick-Capture Interactive Sandbox ① -->
+    <section class="section section-ivory" id="capture">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-eyebrow">01 · 贴边收集与随手采</div>
+          <h2 class="section-title">贴边即呼出，划词即入夹</h2>
+          <p class="section-desc">
+            平时静默贴靠屏幕边缘；遇到值得留下的句子按 <code>⌥⌘S</code> 划词直采，遇上图片和字幕按 <code>⌘⇧X</code> 离线 Vision OCR，一步入夹并自动带回原文出处。
+          </p>
+        </div>
+
+        <div class="capture-mode-bar reveal" role="tablist" aria-label="随手采模式演示">
+          <button type="button" role="tab" aria-selected="true" class="mode-pill active" data-capture-mode="selection">
+            网页划词直采
+          </button>
+          <button type="button" role="tab" aria-selected="false" class="mode-pill" data-capture-mode="ocr">
+            ⌘⇧X 框选离线 OCR
+          </button>
+        </div>
+
+        <div class="desktop-stage reveal" id="capture-sandbox">
+          <div class="macos-menubar" aria-hidden="true">
+            <div class="menubar-left">
+              <strong>Safari</strong>
+              <span>文件</span>
+              <span>编辑</span>
+              <span>显示</span>
+            </div>
+            <div class="menubar-right">
+              <span>侧记伴侣扩展 · 就绪</span>
+              <span>15:42</span>
+            </div>
+          </div>
+
+          <div class="desktop-canvas">
+            <!-- Left: Browser Article / OCR Slide -->
+            <div class="browser-window">
+              <div class="browser-bar">
+                <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <div class="browser-url" id="capture-source-url">https://notes.ceji.app/essay/calm-memory</div>
+                <span class="ext-badge">扩展免权限直采</span>
+              </div>
+
+              <!-- Selection Mode View -->
+              <div class="browser-body" id="capture-mode-selection">
+                <p class="article-tip">点击下方任意高亮段落，模拟「随手采」入夹体验</p>
+                <h3 class="article-title">理解心流与知识捕获：如何建立无摩擦的个人工作流</h3>
+                <p class="article-p">好的个人工具不应该打断阅读。当你必须在五层文件夹和弹窗之间犹豫时，灵感的温度已经散去了。</p>
+
+                <button type="button" class="article-highlight active" data-passage-id="p1">
+                  <span class="hl-tag">摘录</span>
+                  「真正的阅读，是与自我的隐秘对话。知识不应成为负担，而应在思考的边缘自然沉淀，并保留每一次灵感的来处。」
+                </button>
+
+                <button type="button" class="article-highlight" data-passage-id="p2">
+                  <span class="hl-tag sage">提示词</span>
+                  「请基于我提供的 {{资料片段}}，用 {{受众}} 能秒懂的结构总结为 3 条可执行要点，并在末尾列出仍需核查的假设。」
+                </button>
+
+                <button type="button" class="article-highlight" data-passage-id="p3">
+                  <span class="hl-tag blue">笔记</span>
+                  「本机 SQLite 作为单一真相源，MCP 工具只提供检索、读取与安全追加——AI 永远是整理助手，而不是悄悄改写记忆的人。」
+                </button>
+              </div>
+
+              <!-- OCR Mode View -->
+              <div class="browser-body ocr-body" id="capture-mode-ocr" hidden>
+                <p class="article-tip">模拟 ⌘⇧X 拖框截图后，本机 Apple Vision 离线识别中英文</p>
+                <div class="ocr-frame">
+                  <div class="ocr-slide">
+                    <div class="ocr-slide-kicker">演讲幻灯片 · 离线识别示例</div>
+                    <div class="ocr-slide-title">Local-First Memory Architecture</div>
+                    <ul class="ocr-slide-list">
+                      <li>1. Capture in &lt; 2s without leaving reading context</li>
+                      <li>2. 原图与 OCR 文本双存，支持 ⌘F 全文关键词检索</li>
+                      <li>3. Zero cloud OCR upload — runs on-device via Vision</li>
+                    </ul>
+                  </div>
+                  <div class="ocr-marquee" aria-hidden="true">
+                    <span class="ocr-dims">640 × 360 · Vision OCR</span>
+                  </div>
+                </div>
+                <div class="ocr-actions-row">
+                  <button type="button" class="btn btn-primary btn-sm" id="ocr-trigger-btn">模拟识别并送入收集盒</button>
+                  <span class="ocr-hint">不上传任何云端 OCR 服务</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Middle: Floating Quick-Capture Basket Card -->
+            <div class="basket-float" id="capture-basket" aria-label="随手采快捷收集盒">
+              <div class="basket-top">
+                <span class="basket-label">随手采 · 快捷入夹</span>
+                <span class="basket-kind-badge" id="basket-kind-badge">摘录</span>
+              </div>
+              <p class="basket-quote" id="basket-quote">「真正的阅读，是与自我的隐秘对话。知识不应成为负担，而应在思考的边缘自然沉淀，并保留每一次灵感的来处。」</p>
+              <div class="basket-source" id="basket-source">来源：notes.ceji.app · 理解心流与知识捕获</div>
+              <div class="basket-folders" role="group" aria-label="快速选择目标文件夹">
+                <button type="button" class="folder-pill active" data-folder-name="灵感库" data-color="cream"><em>1</em>灵感库</button>
+                <button type="button" class="folder-pill" data-folder-name="提示词" data-color="sage"><em>2</em>提示词</button>
+                <button type="button" class="folder-pill" data-folder-name="工作资料" data-color="blue"><em>3</em>工作资料</button>
+              </div>
+              <button type="button" class="btn btn-primary btn-block" id="basket-save-btn">存入侧记</button>
+            </div>
+
+            <!-- Right: Flush-Docked 360px Sidebar -->
+            <aside class="docked-sidebar" aria-label="贴边侧记侧栏预览">
+              <div class="docked-head">
+                <div class="docked-brand">
+                  <img src="./favicon.svg" width="18" height="18" alt="">
+                  <strong>侧记</strong>
+                </div>
+                <span class="docked-count" id="sidebar-count">3 条记录</span>
+              </div>
+              <div class="capture-toast" id="capture-toast" role="status" aria-live="polite" hidden></div>
+              <div class="docked-list" id="docked-list">
+                <!-- Populated & updated live by app.js -->
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 3: Five-Color Stationery Bento + Interactive 3-View Sandbox ② -->
+    <section class="section section-paper" id="workspace-showcase">
+      <div class="paper-grain" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-eyebrow">02 · 四合一资产与大纲三视图</div>
+          <h2 class="section-title">笔记、摘录、提示词、技能，各安其位</h2>
+          <p class="section-desc">
+            一套本机资料库统一承载四种形态。五色便签纸区分语境，任一条内容都能在「阅读 / 大纲 / 导图」三视图间无缝切换。
+          </p>
+        </div>
+
+        <div class="bento-grid reveal">
+          <!-- Cream: Excerpt & Provenance -->
+          <article class="bento-card card-cream">
+            <div class="bento-kicker">网页摘录 · Cream</div>
+            <h3>保留原文出处，续写绝不覆盖</h3>
+            <blockquote class="sample-quote">
+              “Good tools amplify clarity without demanding constant maintenance.”
+            </blockquote>
+            <div class="sample-addition">
+              <span class="addition-label">后续想法</span>
+              <p>侧记对摘录保留原文 hash 与引用来源，后续整理单独追加，方便随时核对。</p>
+            </div>
+            <div class="bento-meta">支持图文附件 · 原文可溯源</div>
+          </article>
+
+          <!-- Sage: Prompt Templates -->
+          <article class="bento-card card-sage">
+            <div class="bento-kicker">提示词模板 · Sage</div>
+            <h3>把好用的 Prompt 变成随取模板</h3>
+            <div class="sample-prompt">
+              请把 <code class="var-pill">{{原始内容}}</code> 改写为 <code class="var-pill">{{输出风格}}</code>，突出 3 个核心结论并给出下一步行动清单。
+            </div>
+            <div class="bento-meta">一键填空变量 · 复制或回填原应用</div>
+          </article>
+
+          <!-- Rose: Screenshot OCR -->
+          <article class="bento-card card-rose">
+            <div class="bento-kicker">截图与离线 OCR · Rose</div>
+            <h3>看得见的画面，搜得到的文字</h3>
+            <div class="sample-ocr-box">
+              <div class="sample-thumb" aria-hidden="true">
+                <span>PNG</span>
+                <small>原图双存</small>
+              </div>
+              <div class="sample-ocr-text">
+                <strong>OCR 提取结果</strong>
+                <p>“山中何所有，岭上多白云。只可自怡悦，不堪持赠君。”</p>
+              </div>
+            </div>
+            <div class="bento-meta">macOS Vision 离线识别 · 高清灯箱预览</div>
+          </article>
+
+          <!-- Lilac: AI Skill Pack -->
+          <article class="bento-card card-lilac">
+            <div class="bento-kicker">AI 技能包 · Lilac</div>
+            <h3>统一收纳 SKILL.md，让 AI 越用越懂你</h3>
+            <ul class="sample-skill-list">
+              <li><code>design-review</code><span>界面与排版审阅清单</span></li>
+              <li><code>reading-digest</code><span>长文结构化提炼规范</span></li>
+              <li><code>weekly-summary</code><span>周报汇总与项目脉络</span></li>
+            </ul>
+            <div class="bento-meta">支持从本地文件夹 / 网页直接导入</div>
+          </article>
+
+          <!-- Wide Blue: Interactive Sandbox ② (Reading / Outline / Mindmap) -->
+          <article class="bento-card card-blue bento-wide" id="outline-sandbox">
+            <div class="sandbox-top">
+              <div>
+                <div class="bento-kicker">交互沙盒 · 三视图无缝切换</div>
+                <h3 class="sandbox-heading">点一下，体验「阅读 / 大纲 / 导图」同一份数据源</h3>
+              </div>
+
+              <div class="segmented-tabs" id="sandbox-tabs" role="tablist" aria-label="大纲三视图切换">
+                <span class="sandbox-glider" id="sandbox-glider" aria-hidden="true"></span>
+                <button type="button" role="tab" aria-selected="true" class="seg-tab active" data-view-tab="read">阅读</button>
+                <button type="button" role="tab" aria-selected="false" class="seg-tab" data-view-tab="outline">大纲</button>
+                <button type="button" role="tab" aria-selected="false" class="seg-tab" data-view-tab="map">导图</button>
+              </div>
+            </div>
+
+            <div class="sandbox-stage">
+              <!-- Reading View -->
+              <div class="sandbox-pane" id="sandbox-view-read" role="tabpanel">
+                <div class="read-doc">
+                  <h4>侧记公测路线与写作体验</h4>
+                  <p>在阅读态下，文档回归安静的纸面排版：支持 <mark class="read-mark">重点高亮</mark>、<code>行内代码</code>、可点击待办勾选以及 hover 锚点跳转编辑。</p>
+                  <div class="read-tasks" id="sandbox-read-tasks">
+                    <label class="read-task">
+                      <input type="checkbox" checked>
+                      <span>完成「阅读 / 大纲 / 导图」三视图去噪与气泡工具栏</span>
+                    </label>
+                    <label class="read-task">
+                      <input type="checkbox">
+                      <span>在 <code>⌘K</code> 命令面板接入跨模块全局搜索</span>
+                    </label>
+                    <label class="read-task">
+                      <input type="checkbox">
+                      <span>发布 Chrome / Edge 免权限划词伴侣扩展</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Outline View -->
+              <div class="sandbox-pane" id="sandbox-view-outline" role="tabpanel" hidden>
+                <div class="outline-tree" id="sandbox-outline-tree">
+                  <!-- Rendered dynamically with real fold/unfold logic -->
+                </div>
+                <p class="outline-tip">点击有子节点的圆点箭头即可折叠 / 展开分支；悬停垂直引导线会高亮所属层级。</p>
+              </div>
+
+              <!-- Mindmap View -->
+              <div class="sandbox-pane" id="sandbox-view-map" role="tabpanel" hidden>
+                <div class="map-toolbar">
+                  <span class="map-caption">由同一棵大纲树实时生成</span>
+                  <div class="map-layout-switch" role="group" aria-label="思维导图布局">
+                    <button type="button" class="map-layout-btn active" data-map-layout="logic">逻辑图 · 向右</button>
+                    <button type="button" class="map-layout-btn" data-map-layout="mind">思维导图 · 分布</button>
+                  </div>
+                </div>
+                <div class="map-canvas" id="sandbox-map-canvas">
+                  <!-- Crisp inline SVG mindmap rendered by app.js -->
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 4: High-Contrast Dark Ink-Paper MCP Band (#161920) -->
+    <section class="section section-dark" id="mcp">
+      <div class="container">
+        <div class="section-head section-head-dark reveal">
+          <div class="section-eyebrow dark">03 · 本机优先 · MCP 21 安全工具</div>
+          <h2 class="section-title dark">你的本地记忆，随时喂给 AI</h2>
+          <p class="section-desc dark">
+            把散落在脑海和网页里的笔记、摘录与技能，通过本机回环 MCP 服务直接连接给 Claude Desktop、Cursor 或 Codex——无需反复复制粘贴上下文。
+          </p>
+        </div>
+
+        <div class="trust-pillars reveal">
+          <div class="trust-pillar">
+            <span class="pillar-index">01</span>
+            <strong>本机 SQLite 离线可用</strong>
+            <p>所有记忆默认存储在你的电脑本地，断网也能高速读写与全文检索。</p>
+          </div>
+          <div class="trust-pillar">
+            <span class="pillar-index">02</span>
+            <strong>21 个只读与安全追加工具</strong>
+            <p>AI 只能查找、读取、新建或安全追加，绝不静默删除或覆盖你的原文。</p>
+          </div>
+          <div class="trust-pillar">
+            <span class="pillar-index">03</span>
+            <strong>Obsidian 单向可读镜像</strong>
+            <p>按需把侧记记录增量同步到专用 Markdown 目录，数据主权始终在你手中。</p>
+          </div>
+        </div>
+
+        <div class="mcp-workbench reveal">
+          <!-- Left: Client Config Generator -->
+          <div class="mcp-panel">
+            <div class="mcp-panel-head">
+              <div class="mcp-tabs" role="tablist" aria-label="AI 客户端配置">
+                <button type="button" role="tab" aria-selected="true" class="mcp-tab active" data-mcp-client="claude">Claude Desktop</button>
+                <button type="button" role="tab" aria-selected="false" class="mcp-tab" data-mcp-client="cursor">Cursor</button>
+                <button type="button" role="tab" aria-selected="false" class="mcp-tab" data-mcp-client="codex">Codex</button>
+              </div>
+              <span class="mcp-status"><i aria-hidden="true"></i>127.0.0.1:4318 · Ready</span>
+            </div>
+
+            <pre class="mcp-code"><code id="mcp-config-code"></code></pre>
+
+            <div class="mcp-panel-foot">
+              <span class="mcp-file-hint" id="mcp-config-path">~/Library/Application Support/Claude/claude_desktop_config.json</span>
+              <button type="button" class="btn btn-dark-primary btn-sm" id="mcp-copy-btn">一键复制配置</button>
+            </div>
+          </div>
+
+          <!-- Right: Live Tool Call Inspector -->
+          <div class="mcp-panel">
+            <div class="mcp-panel-head">
+              <span class="mcp-inspector-title">工具调用示例</span>
+              <div class="mcp-scenarios" role="group" aria-label="切换 MCP 查询场景">
+                <button type="button" class="scenario-chip active" data-mcp-scenario="search">检索架构笔记</button>
+                <button type="button" class="scenario-chip" data-mcp-scenario="skill">读取写作 Skill</button>
+                <button type="button" class="scenario-chip" data-mcp-scenario="append">安全追加灵感</button>
+              </div>
+            </div>
+
+            <pre class="mcp-code mcp-response"><code id="mcp-scenario-code"></code></pre>
+
+            <div class="mcp-panel-foot">
+              <span class="mcp-file-hint" id="mcp-scenario-meta">只读检索 · 不修改任何原始记录</span>
+              <span class="mcp-latency">12 ms · local</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 5: Warm Paper Download, Roadmap & Footer -->
+    <section class="section section-paper section-download" id="download">
+      <div class="paper-grain" aria-hidden="true"></div>
+      <div class="container">
+        <div class="download-card reveal">
+          <div class="eyebrow-pill centered">
+            <span>公测开放 · 免费本机版</span>
+          </div>
+          <h2 class="download-title">立即开启你的贴边记忆站</h2>
+          <p class="download-subtitle">
+            本机版永久免费、离线可用、无需注册。云端多设备同步目前为小范围邀请内测，后续将随迭代逐步开放。
+          </p>
+
+          <div class="download-ctas">
+            <button type="button" class="btn btn-primary btn-lg" data-open-download="mac">
+              下载 macOS 版 (<span data-mac-version>v0.3.21</span> · <span data-mac-size>120 MB</span>)
+            </button>
+            <button type="button" class="btn btn-secondary btn-lg" data-open-download="win">
+              下载 Windows 版 (<span data-win-version>v0.3.14</span> · <span data-win-size>119 MB</span>)
+            </button>
+            <a
+              class="btn btn-ghost btn-lg"
+              data-github-link
+              href="https://github.com/XwenQing/ceji"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              去 GitHub 点 Star ↗
+            </a>
+            <button type="button" class="btn btn-ghost btn-lg" id="open-changelog-btn">查看更新日志</button>
+          </div>
+
+          <div class="download-badges" role="list" aria-label="平台与服务状态">
+            <span class="status-pill ok" role="listitem">macOS Apple Silicon · <span data-mac-version>v0.3.21</span> 现已可下</span>
+            <span class="status-pill ok" role="listitem">Windows x64 · <span data-win-version>v0.3.14</span> 现已可下</span>
+            <span class="status-pill" role="listitem">本机版 · 永久免费离线</span>
+            <span class="status-pill" role="listitem">云同步 · 邀请内测中</span>
+            <span class="status-pill" role="listitem">Android v0.1.3 · 同步中</span>
+            <span class="status-pill" role="listitem">Chrome / Edge 扩展 · 准备中</span>
+          </div>
+        </div>
+
+        <!-- Public Roadmap Strip -->
+        <div class="roadmap-grid reveal" aria-label="公开迭代路线图">
+          <div class="roadmap-col">
+            <div class="roadmap-badge done">现已可用 · v0.3.21</div>
+            <ul>
+              <li>贴边 360px 侧栏与自由悬浮/停靠切换</li>
+              <li>阅读 / 大纲 / 思维导图三视图与气泡工具栏</li>
+              <li>⌥⌘S 划词直采、⌘⇧X 框选与本机 Vision OCR</li>
+              <li>夜间深色墨纸主题与 4 套纸面背景预设</li>
+              <li>本机 MCP 21 安全工具与 Obsidian 单向镜像</li>
+            </ul>
+          </div>
+          <div class="roadmap-col">
+            <div class="roadmap-badge next">公测打磨 · P0</div>
+            <ul>
+              <li>⌘K 升级为「记录 + 文件夹 + 命令」全局瞬搜</li>
+              <li>新用户首次打开 3 分钟可交互示例大纲</li>
+              <li>摘录类型开放图片附件与高清灯箱预览</li>
+              <li>一键复制 Claude / Cursor / Codex MCP 配置</li>
+              <li>Chrome / Edge 伴侣扩展（免系统权限划词）</li>
+            </ul>
+          </div>
+          <div class="roadmap-col">
+            <div class="roadmap-badge later">下一阶段 · P1</div>
+            <ul>
+              <li>[[双链]] 跨模块引用与 MCP 关联上下文返回</li>
+              <li>Windows / Android 客户端对齐最新特性</li>
+              <li>macOS Apple Developer ID 签名与公证</li>
+              <li>每日回顾与按日期时间线复盘视图</li>
+            </ul>
+          </div>
+        </div>
+
+        <footer class="site-footer">
+          <div class="footer-brand">
+            <img src="./favicon.svg" width="22" height="22" alt="">
+            <span><strong>侧记 (Ceji)</strong> — 把此刻，留在手边</span>
+          </div>
+          <div class="footer-links">
+            <a data-github-link href="https://github.com/XwenQing/ceji" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <button type="button" class="footer-link-btn" data-open-changelog>更新日志</button>
+            <button type="button" class="footer-link-btn" data-open-download>下载安装包</button>
+            <span class="footer-copy">© 2026 侧记 · 本机优先</span>
+          </div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Download Dialog (macOS & Windows Tabbed) -->
+  <dialog id="download-dialog" class="editorial-dialog" aria-labelledby="download-dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <div>
+          <div class="dialog-kicker">下载侧记桌面版</div>
+          <h3 id="download-dialog-title">选择你的操作系统</h3>
+        </div>
+        <button type="button" class="dialog-close" data-close-dialog aria-label="关闭下载窗口">×</button>
+      </div>
+
+      <div class="dialog-os-tabs" role="tablist" aria-label="选择下载平台">
+        <button type="button" role="tab" aria-selected="true" class="dialog-os-tab active" data-dl-os="mac">macOS (Apple Silicon)</button>
+        <button type="button" role="tab" aria-selected="false" class="dialog-os-tab" data-dl-os="win">Windows (x64)</button>
+      </div>
+
+      <div class="dialog-primary-box">
+        <div class="dpb-meta">
+          <strong id="dl-active-name">CeJi-Memory-Station-0.3.21-mac-arm64.zip</strong>
+          <span id="dl-active-meta">版本 v0.3.21 · 120 MB · macOS 13+ (Apple Silicon)</span>
+        </div>
+        <a id="dl-active-link" class="btn btn-primary btn-sm" href="/downloads/CeJi-Memory-Station-0.3.21-mac-arm64.zip" download>
+          立即下载 ZIP
+        </a>
+      </div>
+
+      <div class="dialog-info-block">
+        <div class="dib-row">
+          <span class="dib-label">SHA-256 校验值</span>
+          <button type="button" class="mini-copy-btn" id="copy-sha-btn">复制校验值</button>
+        </div>
+        <code class="dib-code" id="dl-active-sha">d762f6bb5069d619648cb80083ea3927c4398223e269579a45deadf1e9e8fd4b</code>
+      </div>
+
+      <div class="dialog-info-block warn" id="dl-tip-mac">
+        <div class="dib-row">
+          <span class="dib-label">首次打开提示（adhoc 签名包）</span>
+          <button type="button" class="mini-copy-btn" id="copy-xattr-btn">复制终端命令</button>
+        </div>
+        <p class="dib-text">
+          当前公测包尚未完成 Apple 公证。解压拖入「应用程序」后，首次打开若提示无法验证，可<strong>右键点击「侧记.app」→ 打开</strong>，或在终端执行：
+        </p>
+        <code class="dib-code">xattr -cr /Applications/侧记.app</code>
+      </div>
+
+      <div class="dialog-info-block warn" id="dl-tip-win" hidden>
+        <div class="dib-row">
+          <span class="dib-label">首次运行提示（NSIS 稳定安装包 · v0.3.14）</span>
+        </div>
+        <p class="dib-text">
+          当前安装包尚未购买 EV 代码签名证书。若弹出 Windows Defender SmartScreen「Windows 已保护你的电脑」，点击<strong>「更多信息 → 仍要运行」</strong>即可；支持自定义安装目录，当前为 v0.3.14 稳定版，正追齐 macOS v0.3.21 夜间模式与新版大纲体验。
+        </p>
+      </div>
+
+      <div class="dialog-other-platforms">
+        <div class="dop-title">移动端与切换</div>
+        <div class="dop-links">
+          <a id="dl-android-link" href="/downloads/CeJi-Memory-Mobile-0.1.3-android-arm64.apk" download>
+            <span>Android ARM64</span>
+            <small>v0.1.3 · 25 MB</small>
+          </a>
+          <button type="button" class="dop-switch-btn" id="dl-switch-other-btn">
+            <span id="dl-switch-other-label">切换到 Windows 版</span>
+            <small id="dl-switch-other-meta">v0.3.14 · 119 MB</small>
+          </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Changelog Dialog -->
+  <dialog id="changelog-dialog" class="editorial-dialog" aria-labelledby="changelog-dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <div>
+          <div class="dialog-kicker">更新日志</div>
+          <h3 id="changelog-dialog-title">近期版本演进</h3>
+        </div>
+        <button type="button" class="dialog-close" data-close-dialog aria-label="关闭更新日志">×</button>
+      </div>
+
+      <div class="changelog-list">
+        <article class="cl-entry">
+          <div class="cl-head">
+            <strong>v0.3.21</strong>
+            <span>最新 · 大纲去噪与夜间墨纸</span>
+          </div>
+          <ul>
+            <li>大纲工作区全面去噪：单行三段顶栏、选区气泡格式栏、<code>/</code> 斜杠菜单与统一圆点折叠槽。</li>
+            <li>思维导图专属 HUD 悬浮控制条，支持逻辑图 / 思维导图切换、缩放适配与 SVG 导出。</li>
+            <li>新增夜间深色墨纸主题（<code>#161920</code>），并打通宽屏「后续想法」独立追加面板。</li>
+          </ul>
+        </article>
+        <article class="cl-entry">
+          <div class="cl-head">
+            <strong>v0.3.15</strong>
+            <span>随手采与离线 OCR</span>
+          </div>
+          <ul>
+            <li>macOS 全局 <code>⌥⌘S</code> 划词直采（默认只读 Accessibility，不扰动剪贴板）。</li>
+            <li>全局 <code>⌘⇧X</code> 区域框选截图 + 本机 Apple Vision 中英文离线 OCR。</li>
+          </ul>
+        </article>
+        <article class="cl-entry">
+          <div class="cl-head">
+            <strong>v0.3.14</strong>
+            <span>四模块图文与多级文件夹</span>
+          </div>
+          <ul>
+            <li>笔记、摘录、提示词、技能共用一份本机库；支持多级子文件夹与命名可折叠分组。</li>
+            <li>内置本机 MCP 21 安全工具与 Obsidian 专用目录单向增量镜像。</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

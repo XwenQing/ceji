@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="侧记">
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="#17325C"/>
+  <rect x="15" y="12" width="34" height="40" rx="5" fill="#FBF9F4"/>
+  <path d="M23 12v40" stroke="#17325C" stroke-width="2" stroke-opacity="0.22"/>
+  <path d="M29 24h14M29 31h14M29 38h9" stroke="#17325C" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M19 12h7v17l-3.5-2.6L19 29V12Z" fill="#A65032"/>
+</svg>
