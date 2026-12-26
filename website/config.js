@@ -66,5 +66,5 @@ export const SITE_CONFIG = {
   },
 
   mcpEndpoint: '127.0.0.1:4318',
-  mcpToolCount: 21,
+  mcpToolCount: 22,
 };

@@ -52,7 +52,7 @@ async function copyText(text) {
 function flashCopied(btn, originalLabel, copiedLabel = '已复制') {
   btn.textContent = copiedLabel;
   btn.classList.add('copied');
-  window.setTimeout(() => {
+  return window.setTimeout(() => {
     btn.textContent = originalLabel;
     btn.classList.remove('copied');
   }, 1600);
@@ -128,7 +128,7 @@ const PASSAGES = {
     kind: '笔记',
     color: 'blue',
     defaultFolder: '工作资料',
-    text: '「本机 SQLite 作为单一真相源，MCP 工具只提供检索、读取与安全追加——AI 永远是整理助手，而不是悄悄改写记忆的人。」',
+    text: '「原文保存在本机 SQLite 数据库里。AI 能通过 MCP 查找和整理笔记，新想法单独追加，原文保持不变。」',
     source: 'notes.ceji.app · 本地记忆架构',
   },
   ocr: {
@@ -143,7 +143,7 @@ const PASSAGES = {
 const INITIAL_SIDEBAR_CARDS = [
   { folder: '灵感库', color: 'cream', time: '2 分钟前', text: '把散落的想法收在屏幕边缘，写完就回原来的窗口继续思考。' },
   { folder: '提示词', color: 'sage', time: '今天 10:24', text: '深度提炼模板：请提取 3 个反直觉结论并附上原始引用段落。' },
-  { folder: '工作资料', color: 'blue', time: '昨天', text: 'MCP 只读与安全追加契约核对清单（共 21 项工具）。' },
+  { folder: '工作资料', color: 'blue', time: '昨天', text: `本机 MCP 工具清单（共 ${SITE_CONFIG.mcpToolCount} 项，含只读检索与安全整理）。` },
 ];
 
 function initCaptureSandbox() {
@@ -309,7 +309,7 @@ const OUTLINE_TREE_DATA = [
     text: '3. 本机 MCP 与数据主权',
     heading: true,
     children: [
-      { id: 'n3a', text: '内置 21 个安全 MCP 工具，支持 Claude / Cursor / Codex' },
+      { id: 'n3a', text: `内置 ${SITE_CONFIG.mcpToolCount} 个安全 MCP 工具，也可通过本地命令行 ceji 调用` },
       { id: 'n3b', text: 'Obsidian 单向增量镜像，永不静默删除或覆盖原文' },
     ],
   },
@@ -425,7 +425,7 @@ function initOutlineSandbox() {
         drawMapNode(24, 172, 176, 44, '#A65032', '浏览器伴侣扩展'),
         // Right cards
         drawMapNode(558, 50, 178, 44, '#2E6649', '阅读 / 大纲 / 导图三视图'),
-        drawMapNode(558, 154, 178, 44, '#5D448A', '本机 MCP 21 安全工具')
+        drawMapNode(558, 154, 178, 44, '#5D448A', `本机 MCP ${SITE_CONFIG.mcpToolCount} 安全工具`)
       );
       mapEl.replaceChildren(svg);
       return;
@@ -435,7 +435,7 @@ function initOutlineSandbox() {
     const nodes = [
       { y: 44, label: '1. 贴边收集与随手采', sub: '划词 · OCR · 伴侣扩展', color: branchColors[0] },
       { y: 125, label: '2. 四合一资产与三视图', sub: '笔记 / 摘录 / 提示词 / 技能', color: branchColors[1] },
-      { y: 206, label: '3. 本机 MCP 与镜像', sub: '21 安全工具 · Obsidian', color: branchColors[2] },
+      { y: 206, label: '3. 本机 MCP 与镜像', sub: `${SITE_CONFIG.mcpToolCount} 安全工具 · Obsidian`, color: branchColors[2] },
     ];
     const svg = svgEl(
       'svg',
@@ -509,106 +509,112 @@ function initOutlineSandbox() {
 /* ---------- 4. Screen 4: MCP Inspector ---------- */
 const MCP_CONFIGS = {
   claude: {
-    path: '~/Library/Application Support/Claude/claude_desktop_config.json',
+    path: 'claude_desktop_config.json',
+    transport: 'stdio',
     code: `{
   "mcpServers": {
     "ceji": {
       "command": "node",
-      "args": ["/Applications/侧记.app/Contents/Resources/app/station/mcp.mjs"],
-      "env": {
-        "CEJI_ENDPOINT": "http://127.0.0.1:4318"
-      }
+      "args": [
+        "<侧记目录>/station/cli.mjs",
+        "mcp", "--data-dir", "<资料库目录>"
+      ]
     }
   }
 }`,
   },
   cursor: {
-    path: '~/.cursor/mcp.json',
+    path: 'mcp.json · Token 仅存本机私密配置',
+    transport: 'Streamable HTTP',
     code: `{
   "mcpServers": {
     "ceji-memory": {
       "url": "http://127.0.0.1:4318/mcp",
       "headers": {
-        "Authorization": "Bearer <本地配对 Token>"
+        "Authorization":
+          "Bearer <本地配对 Token>"
       }
     }
   }
 }`,
   },
   codex: {
-    path: '~/.codex/config.toml',
+    path: 'config.toml',
+    transport: 'stdio',
     code: `[mcp_servers.ceji]
 command = "node"
-args = ["/Applications/侧记.app/Contents/Resources/app/station/mcp.mjs"]
-
-[mcp_servers.ceji.env]
-CEJI_ENDPOINT = "http://127.0.0.1:4318"`,
+args = [
+  "<侧记目录>/station/cli.mjs",
+  "mcp", "--data-dir", "<资料库目录>"
+]`,
   },
 };
 
 const MCP_SCENARIOS = {
   search: {
     meta: '只读检索 · 不修改任何原始记录',
-    code: `// Tool call: search_records
-{ "query": "MCP 架构", "kind": "note", "limit": 3 }
-
-// Response (12 ms · SQLite local)
+    code: `// search_memory
+// 在笔记中查找「MCP 架构」
 {
-  "total": 2,
-  "records": [
-    {
-      "id": "rec_01J8...",
-      "title": "本地记忆站与 AI 协作原则",
-      "folder": "灵感库",
-      "snippet": "MCP 只提供检索、读取与安全追加…"
-    }
-  ]
-}`,
+  "query": "MCP 架构",
+  "kind": "note",
+  "limit": 3
+}
+
+// get_memory
+// 从搜索结果中选一条，按 ID 读取全文
+{ "id": "<笔记 ID>" }`,
   },
   skill: {
-    meta: '读取 SKILL.md · 让 AI 遵循你的偏好规范',
-    code: `// Tool call: read_skill
-{ "name": "reading-digest" }
-
-// Response (9 ms · SQLite local)
+    meta: '只读检索 · 读取已保存的写作技能',
+    code: `// search_memory
+// 只搜索技能库
 {
-  "name": "reading-digest",
-  "version": "1.2",
-  "instructions": "先提取 3 条核心论点，再保留原文引用与出处 URL…",
-  "readOnly": true
-}`,
+  "query": "阅读摘要",
+  "kind": "skill",
+  "limit": 3
+}
+
+// get_memory
+// 用搜索结果中的 ID 获取技能内容
+{ "id": "<技能 ID>" }`,
   },
   append: {
     meta: '独立追加后续想法 · 原文保持零改动',
-    code: `// Tool call: append_record
+    code: `// append_memory
+// 将新想法单独附在笔记后面
 {
-  "recordId": "rec_01J8...",
-  "text": "补充：官网 MCP 演示区采用深墨纸网格反差设计。",
-  "requestId": "req_9f2a8c"
+  "id": "<笔记 ID>",
+  "body": "下次补一张 MCP 接入流程图。",
+  "requestId": "<本次操作的唯一 ID>"
 }
 
-// Response (14 ms · CAS safe append)
-{
-  "status": "appended",
-  "originalMutated": false,
-  "additionCount": 3
-}`,
+// 重试同一次追加时，沿用原来的 requestId。`,
   },
 };
 
 function initMcpInspector() {
   const cfgCode = document.getElementById('mcp-config-code');
   const cfgPath = document.getElementById('mcp-config-path');
+  const transport = document.getElementById('mcp-transport');
   const copyBtn = document.getElementById('mcp-copy-btn');
   const scenCode = document.getElementById('mcp-scenario-code');
   const scenMeta = document.getElementById('mcp-scenario-meta');
   if (!cfgCode || !scenCode) return;
 
   let activeClient = 'claude';
+  let copyTimer;
+  const copyLabel = copyBtn?.textContent;
   const renderConfig = () => {
     const item = MCP_CONFIGS[activeClient];
     cfgCode.textContent = item.code;
     if (cfgPath) cfgPath.textContent = item.path;
+    if (transport) transport.textContent = item.transport;
+    if (copyBtn) {
+      window.clearTimeout(copyTimer);
+      copyBtn.textContent = copyLabel;
+      copyBtn.classList.remove('copied');
+    }
   };
   const renderScenario = (key) => {
     const item = MCP_SCENARIOS[key];
@@ -639,8 +645,12 @@ function initMcpInspector() {
 
   if (copyBtn) {
     copyBtn.addEventListener('click', async () => {
-      const ok = await copyText(MCP_CONFIGS[activeClient].code);
-      if (ok) flashCopied(copyBtn, '一键复制配置', '已复制配置 ✓');
+      const client = activeClient;
+      const ok = await copyText(MCP_CONFIGS[client].code);
+      if (ok && client === activeClient) {
+        window.clearTimeout(copyTimer);
+        copyTimer = flashCopied(copyBtn, copyLabel, '已复制配置 ✓');
+      }
     });
   }
 

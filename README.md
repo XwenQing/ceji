@@ -14,7 +14,18 @@
 
 ## 记录留在本机
 
-侧记把原始记录保存在本机 SQLite 数据库里，可单向镜像到 Obsidian，在那里直接阅读 Markdown。Claude、Cursor 和 Codex 可以通过本机 MCP 的 21 个安全工具检索、读取和追加内容。
+侧记把原始记录保存在本机 SQLite 数据库里，可单向镜像到 Obsidian，在那里直接阅读 Markdown。
+
+## AI 接入（MCP & CLI）
+
+侧记原生提供 **22 个安全工具**。其中 10 个只读工具用于检索和导出，12 个工具用于新建、追加和整理。没有删除或覆盖原文的工具。
+
+**本机直连**　Antigravity、Codex、Claude Desktop 和 Cursor 可按客户端支持的方式接入。使用时，请将 `<…>` 整体替换为本机的实际路径或配对 Token。
+
+- **stdio**　用 `node <侧记目录>/station/cli.mjs mcp --data-dir <资料库目录>` 启动。
+- **Streamable HTTP**　连接 `http://127.0.0.1:4318/mcp`，设置请求头 `Authorization: Bearer <本地配对 Token>`。Bearer Token 仅保存在本机私密配置中。
+
+**本地命令行（CLI）**　能调用终端的 AI 助手可用 `ceji` 检索、导出、新建、追加和整理记录。它与 MCP 提供相同的 22 项操作，同样不允许删除或覆盖原文。
 
 ## 当前版本
 

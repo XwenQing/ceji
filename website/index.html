@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#F6F3EC">
-  <meta name="description" content="侧记（Ceji）—— AI 时代的贴边个人记忆站。收集笔记、摘录、提示词与技能，大纲秒切思维导图，通过本机 MCP 21 个安全工具随时喂给 Claude、Cursor 与 Codex。">
+  <meta name="description" content="侧记（Ceji）是贴在屏幕边缘的个人记忆站。用本机 MCP 的 22 个安全工具连接 Antigravity、Codex、Claude Desktop 和 Cursor，也可通过本地 CLI 检索和整理笔记。">
   <title>侧记 (Ceji) — AI 时代的贴边个人记忆站</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
@@ -66,7 +66,7 @@
 
         <h1 class="hero-title reveal">把此刻，留在手边</h1>
         <p class="hero-subtitle reveal">
-          AI 时代的贴边个人记忆站。收集笔记、摘录、提示词与技能，大纲秒切思维导图，通过本机 MCP 随时喂给 Claude 与 Cursor。
+          AI 时代的贴边个人记忆站。收集笔记、摘录、提示词与技能，大纲秒切思维导图。通过本机 MCP 或命令行，让 AI 帮你查找和整理资料。
         </p>
 
         <div class="hero-ctas reveal">
@@ -177,9 +177,9 @@
                   <div class="wb-outline-row depth-1">
                     <span class="wb-guide"></span>
                     <span class="wb-check">✓</span>
-                    <span>通过本机 MCP 暴露 21 个安全工具</span>
+                    <span>本机 MCP 提供 22 个安全工具</span>
                   </div>
-                  <div class="wb-outline-note">备注：只开放检索、读取与安全追加，绝不静默覆盖原文。</div>
+                  <div class="wb-outline-note">AI 可以检索、导出、新建、追加和整理记录，不能删除或覆盖原文。</div>
                 </div>
               </div>
             </div>
@@ -191,13 +191,13 @@
               <span class="hmf-title">MCP · 本机连接</span>
               <span class="hmf-live"><i></i>Ready</span>
             </div>
-            <div class="hmf-code">ceji.search_records({ query: "MCP" })</div>
+            <div class="hmf-code">search_memory({ query: "MCP" })</div>
             <div class="hmf-clients">
               <span class="hmf-chip">Claude Desktop</span>
               <span class="hmf-chip">Cursor</span>
               <span class="hmf-chip">Codex</span>
             </div>
-            <div class="hmf-foot">21 安全工具 · 127.0.0.1:4318</div>
+            <div class="hmf-foot">22 安全工具 · 127.0.0.1:4318</div>
           </div>
         </div>
       </div>
@@ -264,7 +264,7 @@
 
                 <button type="button" class="article-highlight" data-passage-id="p3">
                   <span class="hl-tag blue">笔记</span>
-                  「本机 SQLite 作为单一真相源，MCP 工具只提供检索、读取与安全追加——AI 永远是整理助手，而不是悄悄改写记忆的人。」
+                  「原文保存在本机 SQLite 数据库里。AI 能通过 MCP 查找和整理笔记，新想法单独追加，原文保持不变。」
                 </button>
               </div>
 
@@ -463,10 +463,10 @@
     <section class="section section-dark" id="mcp">
       <div class="container">
         <div class="section-head section-head-dark reveal">
-          <div class="section-eyebrow dark">03 · 本机优先 · MCP 21 安全工具</div>
-          <h2 class="section-title dark">你的本地记忆，随时喂给 AI</h2>
+          <div class="section-eyebrow dark">03 · 本机优先 · MCP 22 安全工具</div>
+          <h2 class="section-title dark">让 AI 帮你查找和整理笔记</h2>
           <p class="section-desc dark">
-            把散落在脑海和网页里的笔记、摘录与技能，通过本机回环 MCP 服务直接连接给 Claude Desktop、Cursor 或 Codex——无需反复复制粘贴上下文。
+            Antigravity、Codex、Claude Desktop 和 Cursor 可通过本机 MCP 直连侧记。能调用终端的 AI 助手，也可以用本地命令行 <code>ceji</code> 完成同样的 22 项操作。
           </p>
         </div>
 
@@ -478,8 +478,8 @@
           </div>
           <div class="trust-pillar">
             <span class="pillar-index">02</span>
-            <strong>21 个只读与安全追加工具</strong>
-            <p>AI 只能查找、读取、新建或安全追加，绝不静默删除或覆盖你的原文。</p>
+            <strong>22 个安全工具</strong>
+            <p>10 个只读工具用于检索和导出，12 个工具用于新建、追加和整理。没有删除或覆盖原文的工具。</p>
           </div>
           <div class="trust-pillar">
             <span class="pillar-index">03</span>
@@ -497,13 +497,13 @@
                 <button type="button" role="tab" aria-selected="false" class="mcp-tab" data-mcp-client="cursor">Cursor</button>
                 <button type="button" role="tab" aria-selected="false" class="mcp-tab" data-mcp-client="codex">Codex</button>
               </div>
-              <span class="mcp-status"><i aria-hidden="true"></i>127.0.0.1:4318 · Ready</span>
+              <span class="mcp-status"><i aria-hidden="true"></i><span id="mcp-transport">stdio</span></span>
             </div>
 
             <pre class="mcp-code"><code id="mcp-config-code"></code></pre>
 
             <div class="mcp-panel-foot">
-              <span class="mcp-file-hint" id="mcp-config-path">~/Library/Application Support/Claude/claude_desktop_config.json</span>
+              <span class="mcp-file-hint" id="mcp-config-path">claude_desktop_config.json</span>
               <button type="button" class="btn btn-dark-primary btn-sm" id="mcp-copy-btn">一键复制配置</button>
             </div>
           </div>
@@ -523,7 +523,7 @@
 
             <div class="mcp-panel-foot">
               <span class="mcp-file-hint" id="mcp-scenario-meta">只读检索 · 不修改任何原始记录</span>
-              <span class="mcp-latency">12 ms · local</span>
+              <span class="mcp-latency">本机示例</span>
             </div>
           </div>
         </div>
@@ -581,7 +581,7 @@
               <li>阅读 / 大纲 / 思维导图三视图与气泡工具栏</li>
               <li>⌥⌘S 划词直采、⌘⇧X 框选与本机 Vision OCR</li>
               <li>夜间深色墨纸主题与 4 套纸面背景预设</li>
-              <li>本机 MCP 21 安全工具与 Obsidian 单向镜像</li>
+              <li>本机 MCP 22 安全工具与 Obsidian 单向镜像</li>
             </ul>
           </div>
           <div class="roadmap-col">
@@ -731,7 +731,7 @@
           </div>
           <ul>
             <li>笔记、摘录、提示词、技能共用一份本机库；支持多级子文件夹与命名可折叠分组。</li>
-            <li>内置本机 MCP 21 安全工具与 Obsidian 专用目录单向增量镜像。</li>
+            <li>内置本机 MCP 服务（现有 22 个安全工具）与 Obsidian 专用目录单向增量镜像。</li>
           </ul>
         </article>
       </div>
